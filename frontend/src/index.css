@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    direction: rtl;
+    font-family: 'Cairo', 'Tahoma', 'Arial', sans-serif;
+  }
+}
+
+/* News & Discounts Horizontal Ticker (pauses on hover) */
+.ticker-wrap {
+  overflow: hidden;
+  direction: ltr;
+  position: relative;
+  width: 100%;
+}
+
+.ticker-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  gap: 1.5rem;
+  animation: syndicate-marquee 42s linear infinite;
+}
+
+.ticker-wrap:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes syndicate-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
